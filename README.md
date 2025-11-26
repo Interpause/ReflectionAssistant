@@ -1,38 +1,25 @@
-# Reflection Assistant
+# Bot - Your Personal Reflection Assistant
 
-TODO: Add description
+**Bot** is an AI-powered Telegram companion designed to help you maintain a consistent reflection practice. It proactively interviews you daily and weekly, transcribing your thoughts into structured Markdown, and helping you track long-term goals with contextual awareness.
 
-## py-api-template Instructions
+## Features
 
-Template for FastAPI-based API server. Features:
+- **Proactive Pings**: Bot messages you at a fixed time every day for a daily reflection and once a week for a weekly review. It follows up if you forget!
+- **Contextual Awareness**: Uses RAG (Retrieval-Augmented Generation) to recall your previous reflections, making conversations feel continuous and human-like.
+- **Template-Based Interviewing**: You provide the Markdown template; Bot asks the questions until it's filled.
+- **Open-Ended Listening**: Beyond the template, Bot is always ready to listen and transcribe your unstructured thoughts.
+- **Goal Tracking**: Helps you articulate and track long-term strategies and plans.
+- **Knowledge Graph**: Automatically creates Wikilink-style `[[links]]` between your plans and reflections to build a connected knowledge base.
 
-- Supports both CPU/GPU-accelerated setups automatically.
-- Poetry for package management.
-- Ruff for formatting & linting.
-- VSCode debugging tasks.
-- Other QoL packages.
+## Tech Stack
 
-Oh yeah, this template should work with the fancy "Dev Containers: Clone Repository
-in Container Volume..." feature.
+- **[Pydantic AI](https://github.com/pydantic/pydantic-ai)**: For robust, type-safe agentic logic.
+- **[aiogram](https://github.com/aiogram/aiogram)**: For asynchronous Telegram bot interactions.
+- **[pydantic-settings](https://github.com/pydantic/pydantic-settings)**: For configuration management.
 
-## Usage Instructions
+## TODO
 
-- Replace all instances of `py-api-template`. Optionally, rename `src` to a nicer name.
-  - Tip: Rename the `src` folder first for auto-refactoring.
-
-## Useful Commands
-
-Ensure the virtual environment is active and `poetry install` has been run before using the below:
-
-```sh
-# Launch debugging server, use VSCode's debug task instead by pressing F5.
-poe dev
-# Run any tests.
-poe test
-# Build docker image for deployment; will also be tagged as latest.
-poe build {insert_version_like_0.1.0}
-# Run the latest image locally.
-poe prod
-# Publish the latest image.
-poe publish
-```
+- [ ] **Core Logic**: Implement the main Telegram bot loop and scheduling system.
+- [ ] **Agentic Brain**: Build the Pydantic AI agent with RAG capabilities.
+- [ ] **Storage**: Implement the Markdown file storage and Wikilink generation.
+- [ ] **Deployment**: Dockerize the application for easy hosting.
