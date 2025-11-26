@@ -1,10 +1,10 @@
 // Format details: https://aka.ms/devcontainer.json
 // Custom Dockerfile: https://containers.dev/guide/dockerfile
 {
-  "name": "py-api-template",
+  "name": "reflection-assistant",
 
   // https://github.com/devcontainers/templates/tree/main/src/ubuntu
-  "image": "mcr.microsoft.com/devcontainers/base:jammy",
+  "image": "mcr.microsoft.com/devcontainers/base:noble",
 
   // https://containers.dev/features
   "features": {
@@ -12,8 +12,8 @@
       "installTools": true,
       "toolsToInstall": "poetry",
       "version": "3.12"
-    },
-    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
+    }
+    // "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
   },
 
   "customizations": {
@@ -48,7 +48,7 @@
     }
   ],
 
-  // "runArgs": ["--shm-size=4G"],
+  "runArgs": ["--network=host"],
   // "shutdownAction": "none",
 
   // See: https://containers.dev/implementors/json_reference/#lifecycle-scripts

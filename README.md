@@ -1,4 +1,8 @@
-# py-api-template
+# Reflection Assistant
+
+TODO: Add description
+
+## py-api-template Instructions
 
 Template for FastAPI-based API server. Features:
 
