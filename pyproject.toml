@@ -8,11 +8,14 @@ packages = [{ include = "src" }]
 
 [tool.poetry.dependencies]
 python = "3.12.*"
-python-dotenv = ">=1.0.0,<2.0.0"
-fastapi-slim = ">=0.119.1,<1.0.0"
-uvicorn = ">=0.38.0,<1.0.0"
-uvloop = ">=0.22.1,<1.0.0"
-httptools = ">=0.7.1,<1.0.0"
+aiogram = "^3.22.0"
+pydantic-ai = "^1.23.0"
+pydantic-settings = "^2.12.0"
+apscheduler = "^3.11.1"
+chonkie = {extras = ["st"], version = "^1.4.2"}
+lancedb = "^0.25.3"
+sentence-transformers = "^5.1.2"
+einops = "^0.8.1"
 
 [tool.poetry.group.dev.dependencies]
 # Lock style version

@@ -1,3 +1,1 @@
-"""Package exports."""
-
-from .app import *
+"""Init stub file."""
