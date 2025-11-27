@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     lancedb_path: Path = Field(
         default=Path("lancedb_data"), description="Path to store LanceDB data"
     )
+    google_api_key: str = Field(..., description="Google API Key for Gemini")
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
 

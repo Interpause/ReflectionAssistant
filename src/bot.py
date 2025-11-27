@@ -9,6 +9,9 @@ from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
 from aiogram.filters import CommandStart
 from aiogram.types import Message
+from openinference.instrumentation.pydantic_ai import OpenInferenceSpanProcessor
+from openinference.instrumentation.pydantic_ai.utils import is_openinference_span
+from phoenix.otel import register
 
 from src.agent import chat_with_agent
 from src.config import settings
@@ -73,6 +76,12 @@ async def send_weekly_ping():
 
 async def main() -> None:
     """Main entrypoint."""
+    # Initialize Tracing
+    tracer_provider = register()
+    tracer_provider.add_span_processor(
+        OpenInferenceSpanProcessor(span_filter=is_openinference_span)
+    )
+
     # Initialize Bot instance with default bot properties which will be passed to all API calls
     bot = Bot(
         token=settings.telegram_bot_token,

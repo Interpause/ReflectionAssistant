@@ -1,14 +1,19 @@
 """Agent implementation."""
 
+import os
 from typing import List
 
 from pydantic_ai import Agent, RunContext
 
+from src.config import settings
 from src.storage import storage
+
+# Set API Key for Pydantic AI
+os.environ["GOOGLE_API_KEY"] = settings.google_api_key
 
 # Define the Agent
 reflection_agent = Agent(
-    "gemini-1.5-pro",
+    "gemini-flash-lite-latest",
     system_prompt=(
         "You are 'Bot', a friendly and thoughtful personal reflection assistant. "
         "Your goal is to help the user reflect on their day or week by asking insightful, "
@@ -42,4 +47,4 @@ async def chat_with_agent(user_message: str, history: List[dict] = None) -> str:
     # and pass it to the agent. Pydantic AI supports this via `result.new_messages()`.
 
     result = await reflection_agent.run(user_message)
-    return result.data
+    return result.output

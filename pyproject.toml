@@ -16,6 +16,10 @@ chonkie = {extras = ["st"], version = "^1.4.2"}
 lancedb = "^0.25.3"
 sentence-transformers = "^5.1.2"
 einops = "^0.8.1"
+gradio = "^6.0.1"
+arize-phoenix = "^12.18.0"
+arize-phoenix-otel = "^0.14.0"
+openinference-instrumentation-pydantic-ai = "^0.1.9"
 
 [tool.poetry.group.dev.dependencies]
 # Lock style version

@@ -28,8 +28,15 @@ def configure_logging():
     # logging.getLogger("aiogram").setLevel(logging.INFO)
 
 
+import phoenix as px
+
 if __name__ == "__main__":
     configure_logging()
+
+    # Launch Arize Phoenix UI
+    session = px.launch_app()
+    print(f"Phoenix UI launched at {session.url}")
+
     try:
         asyncio.run(main())
     except KeyboardInterrupt:
